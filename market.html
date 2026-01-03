@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KrishiMitra • Seed Market Prices</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root{
+      --green:#16a34a;
+      --green-soft:#dcfce7;
+      --cyan:#06b6d4;
+      --dark:#022c22;
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --shadow:0 20px 45px rgba(0,0,0,.12);
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+
+    body{
+      font-family:system-ui,-apple-system,Segoe UI,Roboto;
+      background:
+        radial-gradient(circle at top right,#ecfeff,transparent 60%),
+        radial-gradient(circle at bottom left,#ecfdf5,transparent 60%),
+        var(--bg);
+      min-height:100vh;
+    }
+
+    /* Navbar */
+    nav{
+      background:#ffffff;
+      box-shadow:0 6px 18px rgba(0,0,0,.08);
+      padding:.8rem 1.4rem;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    nav .brand{
+      font-weight:800;
+      font-size:1.2rem;
+      color:var(--dark);
+      display:flex;
+      gap:.5rem;
+      align-items:center;
+      text-decoration:none;
+    }
+
+    nav .brand i{color:var(--green)}
+
+    nav a{
+      text-decoration:none;
+      color:#475569;
+      font-weight:600;
+      margin-left:1.2rem;
+    }
+
+    nav a.active{color:var(--green)}
+
+    /* Layout */
+    .container{
+      max-width:1200px;
+      margin:2.5rem auto;
+      padding:1rem;
+    }
+
+    /* Card */
+    .card{
+      background:linear-gradient(180deg,#ffffff,#f9fffb);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:2.4rem;
+      margin-bottom:2rem;
+    }
+
+    /* Header */
+    .card h1{
+      color:var(--dark);
+      font-size:1.7rem;
+      margin-bottom:.4rem;
+    }
+
+    .card p{
+      color:#475569;
+      font-size:.95rem;
+      margin-bottom:1.6rem;
+    }
+
+    /* Search and Filter */
+    .search-filter{
+      display:flex;
+      gap:1rem;
+      margin-bottom:2rem;
+      flex-wrap:wrap;
+    }
+
+    .search-box{
+      flex:1;
+      min-width:250px;
+      position:relative;
+    }
+
+    .search-box input{
+      width:100%;
+      padding:.9rem 1rem .9rem 2.8rem;
+      border-radius:12px;
+      border:1px solid #cbd5e1;
+      font-size:.9rem;
+    }
+
+    .search-box i{
+      position:absolute;
+      left:1rem;
+      top:50%;
+      transform:translateY(-50%);
+      color:#64748b;
+    }
+
+    .filter-select{
+      padding:.9rem 1.2rem;
+      border-radius:12px;
+      border:1px solid #cbd5e1;
+      font-size:.9rem;
+      background:white;
+      cursor:pointer;
+    }
+
+    /* Price Table */
+    .price-table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:1rem;
+    }
+
+    .price-table thead{
+      background:var(--green-soft);
+    }
+
+    .price-table th{
+      padding:1rem;
+      text-align:left;
+      font-weight:700;
+      color:#065f46;
+      font-size:.9rem;
+      text-transform:uppercase;
+    }
+
+    .price-table td{
+      padding:1rem;
+      border-bottom:1px solid #e2e8f0;
+    }
+
+    .price-table tbody tr:hover{
+      background:#f8fafc;
+    }
+
+    .crop-name{
+      font-weight:700;
+      color:var(--dark);
+      display:flex;
+      align-items:center;
+      gap:.5rem;
+    }
+
+    .crop-name i{
+      color:var(--green);
+    }
+
+    .price{
+      font-weight:800;
+      font-size:1.1rem;
+      color:var(--green);
+    }
+
+    .price-change{
+      display:inline-block;
+      padding:.2rem .6rem;
+      border-radius:6px;
+      font-size:.75rem;
+      font-weight:700;
+      margin-left:.5rem;
+    }
+
+    .price-change.up{
+      background:#dcfce7;
+      color:#16a34a;
+    }
+
+    .price-change.down{
+      background:#fee2e2;
+      color:#dc2626;
+    }
+
+    .price-change.neutral{
+      background:#f1f5f9;
+      color:#64748b;
+    }
+
+    .unit{
+      color:#64748b;
+      font-size:.85rem;
+      font-weight:normal;
+    }
+
+    .last-updated{
+      text-align:center;
+      color:#64748b;
+      font-size:.85rem;
+      margin-top:2rem;
+      padding-top:1.5rem;
+      border-top:1px solid #e2e8f0;
+    }
+
+    .loading{
+      text-align:center;
+      padding:3rem;
+      color:#64748b;
+    }
+
+    .loading i{
+      font-size:2rem;
+      animation:spin 1s linear infinite;
+      margin-bottom:1rem;
+    }
+
+    @keyframes spin{
+      from{transform:rotate(0deg)}
+      to{transform:rotate(360deg)}
+    }
+
+    .no-results{
+      text-align:center;
+      padding:3rem;
+      color:#64748b;
+    }
+
+    .no-results i{
+      font-size:3rem;
+      margin-bottom:1rem;
+      opacity:.5;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="index.html">
+    <i class="fa fa-seedling"></i> KrishiMitra
+  </a>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="schemes.html">Schemes</a>
+    <a class="active" href="#">Market Prices</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="card">
+    <h1>🌾 Seed Market Prices</h1>
+    <p>Current market rates for seeds across different crops. Prices updated regularly to help you make informed decisions.</p>
+
+    <div class="search-filter">
+      <div class="search-box">
+        <i class="fa fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search by crop name...">
+      </div>
+      <select class="filter-select" id="categoryFilter">
+        <option value="">All Categories</option>
+        <option value="Cereals">Cereals</option>
+        <option value="Pulses">Pulses</option>
+        <option value="Vegetables">Vegetables</option>
+        <option value="Fruits">Fruits</option>
+        <option value="Oilseeds">Oilseeds</option>
+      </select>
+      <select class="filter-select" id="sortFilter">
+        <option value="name">Sort by Name</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+      </select>
+    </div>
+
+    <div id="priceTableContainer">
+      <div class="loading">
+        <i class="fa fa-spinner"></i>
+        <p>Loading seed prices...</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer style="text-align:center;font-size:.8rem;color:#64748b;margin:2rem 0;">
+  © 2025 KrishiMitra • AI-Powered Farming Advisory
+</footer>
+
+<script src="storage.js"></script>
+<script>
+  // Check authentication
+  const loggedInUser = getLoggedInUser();
+  if (!loggedInUser) {
+    window.location.href = "login.html";
+  }
+
+  // Seed price data (in production, this would come from an API)
+  const seedPrices = [
+    { name: "Rice", category: "Cereals", price: 45, unit: "kg", change: 2.5, changeType: "up" },
+    { name: "Wheat", category: "Cereals", price: 38, unit: "kg", change: -1.2, changeType: "down" },
+    { name: "Maize", category: "Cereals", price: 42, unit: "kg", change: 0, changeType: "neutral" },
+    { name: "Paddy", category: "Cereals", price: 40, unit: "kg", change: 1.8, changeType: "up" },
+    { name: "Chickpea", category: "Pulses", price: 85, unit: "kg", change: -3.5, changeType: "down" },
+    { name: "Kidney Beans", category: "Pulses", price: 120, unit: "kg", change: 5.2, changeType: "up" },
+    { name: "Pigeon Peas", category: "Pulses", price: 95, unit: "kg", change: 2.1, changeType: "up" },
+    { name: "Mung Bean", category: "Pulses", price: 78, unit: "kg", change: -1.5, changeType: "down" },
+    { name: "Black Gram", category: "Pulses", price: 88, unit: "kg", change: 0.8, changeType: "up" },
+    { name: "Lentil", category: "Pulses", price: 92, unit: "kg", change: -2.3, changeType: "down" },
+    { name: "Tomato", category: "Vegetables", price: 350, unit: "100g", change: 12.5, changeType: "up" },
+    { name: "Onion", category: "Vegetables", price: 180, unit: "100g", change: -8.2, changeType: "down" },
+    { name: "Potato", category: "Vegetables", price: 45, unit: "kg", change: 3.1, changeType: "up" },
+    { name: "Brinjal", category: "Vegetables", price: 280, unit: "100g", change: 5.5, changeType: "up" },
+    { name: "Chili", category: "Vegetables", price: 420, unit: "100g", change: -15.3, changeType: "down" },
+    { name: "Mango", category: "Fruits", price: 25, unit: "seedling", change: 0, changeType: "neutral" },
+    { name: "Banana", category: "Fruits", price: 15, unit: "sucker", change: 1.2, changeType: "up" },
+    { name: "Pomegranate", category: "Fruits", price: 35, unit: "seedling", change: 2.8, changeType: "up" },
+    { name: "Grapes", category: "Fruits", price: 8, unit: "cutting", change: -0.5, changeType: "down" },
+    { name: "Groundnut", category: "Oilseeds", price: 65, unit: "kg", change: 4.2, changeType: "up" },
+    { name: "Sunflower", category: "Oilseeds", price: 95, unit: "kg", change: -2.1, changeType: "down" },
+    { name: "Soybean", category: "Oilseeds", price: 72, unit: "kg", change: 1.5, changeType: "up" },
+    { name: "Mustard", category: "Oilseeds", price: 58, unit: "kg", change: 0, changeType: "neutral" },
+    { name: "Cotton", category: "Oilseeds", price: 125, unit: "kg", change: 6.8, changeType: "up" },
+    { name: "Watermelon", category: "Vegetables", price: 320, unit: "100g", change: 8.5, changeType: "up" },
+    { name: "Muskmelon", category: "Vegetables", price: 290, unit: "100g", change: -4.2, changeType: "down" },
+    { name: "Apple", category: "Fruits", price: 45, unit: "seedling", change: 0, changeType: "neutral" },
+    { name: "Orange", category: "Fruits", price: 30, unit: "seedling", change: 1.8, changeType: "up" },
+    { name: "Papaya", category: "Fruits", price: 12, unit: "seedling", change: -0.8, changeType: "down" },
+    { name: "Jute", category: "Oilseeds", price: 55, unit: "kg", change: 2.3, changeType: "up" }
+  ];
+
+  let filteredData = [...seedPrices];
+
+  function renderTable(data) {
+    const container = document.getElementById("priceTableContainer");
+    
+    if (data.length === 0) {
+      container.innerHTML = `
+        <div class="no-results">
+          <i class="fa fa-search"></i>
+          <p>No seeds found matching your search criteria.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const tableHTML = `
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th>Crop</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Change</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${data.map(item => `
+            <tr>
+              <td>
+                <div class="crop-name">
+                  <i class="fa fa-seedling"></i>
+                  ${item.name}
+                </div>
+              </td>
+              <td>${item.category}</td>
+              <td>
+                <span class="price">₹${item.price}</span>
+                <span class="unit">/${item.unit}</span>
+              </td>
+              <td>
+                <span class="price-change ${item.changeType}">
+                  ${item.changeType === "up" ? "↑" : item.changeType === "down" ? "↓" : "—"} 
+                  ${Math.abs(item.change)}%
+                </span>
+              </td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+      <div class="last-updated">
+        <i class="fa fa-clock"></i> Last updated: ${new Date().toLocaleString('en-IN', { 
+          day: 'numeric', 
+          month: 'long', 
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        })}
+      </div>
+    `;
+
+    container.innerHTML = tableHTML;
+  }
+
+  function filterAndSort() {
+    const searchTerm = document.getElementById("searchInput").value.toLowerCase();
+    const category = document.getElementById("categoryFilter").value;
+    const sortBy = document.getElementById("sortFilter").value;
+
+    filteredData = seedPrices.filter(item => {
+      const matchesSearch = item.name.toLowerCase().includes(searchTerm);
+      const matchesCategory = !category || item.category === category;
+      return matchesSearch && matchesCategory;
+    });
+
+    // Sort data
+    if (sortBy === "price-asc") {
+      filteredData.sort((a, b) => a.price - b.price);
+    } else if (sortBy === "price-desc") {
+      filteredData.sort((a, b) => b.price - a.price);
+    } else {
+      filteredData.sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    renderTable(filteredData);
+  }
+
+  // Event listeners
+  document.getElementById("searchInput").addEventListener("input", filterAndSort);
+  document.getElementById("categoryFilter").addEventListener("change", filterAndSort);
+  document.getElementById("sortFilter").addEventListener("change", filterAndSort);
+
+  // Initial render
+  setTimeout(() => {
+    filterAndSort();
+  }, 500); // Simulate loading delay
+</script>
+
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Signup | AgriLink</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e0f7fa, #ffffff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .signup-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      width: 600px;
+      max-width: 90%;
+    }
+
+    .signup-container h2 {
+      text-align: center;
+      color: #2563eb;
+      margin-bottom: 25px;
+      font-size: 28px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .form-row input, .form-row select {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .form-row input[type="file"] {
+      padding: 4px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      background-color: #2563eb;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #1e4db7;
+    }
+
+    .note {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .note a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .note a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <h2><i class="fa fa-user-plus"></i> Signup</h2>
+    <form id="signupForm">
+      <!-- Username & Farmer Name -->
+      <div class="form-row">
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="text" id="farmerName" placeholder="Farmer Name" required>
+      </div>
+
+      <!-- Password & Gender -->
+      <div class="form-row">
+        <input type="password" id="password" placeholder="Password" required>
+        <select id="gender" required>
+          <option value="" disabled selected>Gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <!-- Father's Name & Contact -->
+      <div class="form-row">
+        <input type="text" id="fatherName" placeholder="Father's Name">
+        <input type="text" id="contact" placeholder="Contact Number">
+      </div>
+
+      <!-- Email & Village -->
+      <div class="form-row">
+        <input type="email" id="email" placeholder="Email">
+        <input type="text" id="village" placeholder="Village">
+      </div>
+
+      <!-- District & State -->
+      <div class="form-row">
+        <input type="text" id="district" placeholder="District">
+        <input type="text" id="state" placeholder="State">
+      </div>
+
+      <!-- Land Size & User Type -->
+      <div class="form-row">
+        <input type="number" id="landSize" placeholder="Land Size (acres)">
+        <select id="type">
+          <option value="farmer">Farmer</option>
+          <option value="service">Service Provider</option>
+        </select>
+      </div>
+
+      <!-- Service Provider Details -->
+      <div class="form-row">
+        <input type="text" id="serviceType" placeholder="Service Type (if provider)">
+        <input type="text" id="servicePrice" placeholder="Service Price">
+      </div>
+      <div class="form-row">
+        <input type="text" id="serviceLocation" placeholder="Service Location">
+        <input type="file" id="profilePic" accept="image/*">
+      </div>
+
+      <button type="submit">Signup</button>
+      <div class="note">
+        Already have an account? <a href="login.html">Login</a>
+      </div>
+    </form>
+  </div>
+
+  <script src="storage.js"></script>
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const fileInput = document.getElementById("profilePic");
+      let profilePic = "";
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = async function(event) {
+          profilePic = event.target.result;
+          await saveAndRedirect(profilePic);
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        await saveAndRedirect("");
+      }
+
+      async function saveAndRedirect(profilePic) {
+        let user = {
+          username: document.getElementById("username").value.trim(),
+          password: document.getElementById("password").value.trim(),
+          farmerName: document.getElementById("farmerName").value.trim(),
+          gender: document.getElementById("gender").value,
+          fatherName: document.getElementById("fatherName").value.trim(),
+          contact: document.getElementById("contact").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          village: document.getElementById("village").value.trim(),
+          district: document.getElementById("district").value.trim(),
+          state: document.getElementById("state").value.trim(),
+          landSize: document.getElementById("landSize").value.trim(),
+          type: document.getElementById("type").value,
+          serviceType: document.getElementById("serviceType").value.trim(),
+          servicePrice: document.getElementById("servicePrice").value.trim(),
+          serviceLocation: document.getElementById("serviceLocation").value.trim(),
+          profilePic: profilePic
+        };
+
+        let success = await saveUser(user); // storage.js function
+        if (success) {
+          alert("Signup successful! Redirecting to login...");
+          setTimeout(() => {
+            window.location.href = "login.html";
+          }, 500);
+        } else {
+          alert("Signup failed. Username may already exist.");
+        }
+      }
+    });
+  </script>
+</body>
+</html>

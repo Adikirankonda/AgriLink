@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+<title>KrishiMitra • AI Crop Advisory</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+  --green:#16a34a;
+  --green-soft:#dcfce7;
+  --cyan:#06b6d4;
+  --lime:#a3e635;
+  --dark:#022c22;
+  --bg:#f8fafc;
+  --card:#ffffff;
+  --shadow:0 20px 45px rgba(0,0,0,.12);
+  --radius:18px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:system-ui,-apple-system,Segoe UI,Roboto;
+  background:
+    radial-gradient(circle at top right,#ecfeff,transparent 60%),
+    radial-gradient(circle at bottom left,#ecfdf5,transparent 60%),
+    var(--bg);
+  min-height:100vh;
+}
+
+/* Navbar */
+nav{
+  background:#ffffff;
+  box-shadow:0 6px 18px rgba(0,0,0,.08);
+  padding:.8rem 1.4rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+nav .brand{
+  font-weight:800;
+  font-size:1.2rem;
+  color:var(--dark);
+  display:flex;
+  gap:.5rem;
+  align-items:center;
+}
+
+nav .brand i{color:var(--green)}
+
+nav a{
+  text-decoration:none;
+  color:#475569;
+  font-weight:600;
+  margin-left:1.2rem;
+}
+
+nav a.active{color:var(--green)}
+
+/* Layout */
+.container{
+  max-width:1100px;
+  margin:2.5rem auto;
+  padding:1rem;
+}
+
+/* Card */
+.card{
+  background:linear-gradient(180deg,#ffffff,#f9fffb);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:2.4rem;
+}
+
+/* Header */
+.card h1{
+  color:var(--dark);
+  font-size:1.7rem;
+  margin-bottom:.4rem;
+}
+
+.card p{
+  color:#475569;
+  font-size:.95rem;
+  margin-bottom:1.6rem;
+}
+
+/* Info chips */
+.info-tags{
+  display:flex;
+  gap:.6rem;
+  flex-wrap:wrap;
+  margin-bottom:1.6rem;
+}
+
+.tag-chip{
+  background:var(--green-soft);
+  color:#065f46;
+  padding:.4rem .9rem;
+  border-radius:999px;
+  font-size:.75rem;
+  font-weight:700;
+}
+
+/* Highlight */
+.cta-highlight{
+  background:linear-gradient(135deg,var(--green),var(--lime));
+  color:#022c22;
+  font-weight:800;
+  padding:1rem;
+  border-radius:14px;
+  margin-bottom:2rem;
+  box-shadow:0 12px 30px rgba(34,197,94,.45);
+}
+
+/* Grid */
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1rem;
+}
+
+/* Inputs */
+.field{
+  display:flex;
+  flex-direction:column;
+}
+
+.field label{
+  font-size:.8rem;
+  color:#475569;
+  margin-bottom:.3rem;
+  font-weight:700;
+}
+
+.field input{
+  padding:.9rem;
+  border-radius:12px;
+  border:1px solid #cbd5e1;
+  font-size:.9rem;
+}
+
+/* GPS */
+.gps-btn{
+  margin-top:1.2rem;
+  background:linear-gradient(135deg,var(--cyan),var(--green));
+  color:#fff;
+  border:none;
+  padding:.8rem 1.2rem;
+  border-radius:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* Submit */
+.submit-btn{
+  margin-top:1.6rem;
+  width:100%;
+  padding:1rem;
+  border:none;
+  border-radius:16px;
+  background:linear-gradient(135deg,var(--green),var(--cyan));
+  color:#fff;
+  font-size:1.05rem;
+  font-weight:800;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.submit-btn:hover{transform:translateY(-2px)}
+
+/* Results */
+.results{
+  margin-top:2rem;
+  padding:1.6rem;
+  background:#f1fdf7;
+  border-radius:14px;
+  display:none;
+}
+
+.results h3{
+  color:var(--dark);
+  margin-bottom:.6rem;
+}
+
+footer{
+  text-align:center;
+  font-size:.8rem;
+  color:#64748b;
+  margin:2rem 0;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="brand">
+    <i class="fa fa-seedling"></i> KrishiMitra
+  </div>
+  <div>
+    <a href="index.html">Home</a>
+    <a class="active" href="#">AI Advisory</a>
+    <a href="schemes.html">Schemes</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="card">
+
+    <h1>AI Crop Advisory</h1>
+    <p>Smart recommendations using soil nutrients and real-time climate conditions</p>
+
+    <div class="info-tags">
+      <span class="tag-chip">NPK Based</span>
+      <span class="tag-chip">Weather Smart</span>
+      <span class="tag-chip">GPS Enabled</span>
+      <span class="tag-chip">Farmer Friendly</span>
+    </div>
+
+    <div class="cta-highlight">
+      🌱 Enter soil & climate values to predict the best crop, fertilizer & pesticide guidance
+    </div>
+
+    <form id="cropForm">
+      <div class="form-grid">
+
+        <div class="field">
+          <label>Nitrogen (N)</label>
+          <input type="number" id="n" required>
+        </div>
+
+        <div class="field">
+          <label>Phosphorus (P)</label>
+          <input type="number" id="p" required>
+        </div>
+
+        <div class="field">
+          <label>Potassium (K)</label>
+          <input type="number" id="k" required>
+        </div>
+
+        <div class="field">
+          <label>Soil pH</label>
+          <input type="number" step="0.1" id="ph" required>
+        </div>
+
+        <div class="field">
+          <label>Temperature (°C)</label>
+          <input type="number" id="temp">
+        </div>
+
+        <div class="field">
+          <label>Humidity (%)</label>
+          <input type="number" id="humidity">
+        </div>
+
+        <div class="field">
+          <label>Rainfall (mm)</label>
+          <input type="number" id="rainfall">
+        </div>
+
+      </div>
+
+      <button type="button" class="gps-btn" onclick="getLocation()">
+        <i class="fa fa-location-crosshairs"></i> Auto-Detect Climate (GPS)
+      </button>
+
+      <button class="submit-btn" type="submit">
+        Predict Best Crop
+      </button>
+    </form>
+
+    <div class="results" id="results"></div>
+
+  </div>
+</div>
+
+<footer>
+  © 2025 KrishiMitra • AI-Powered Farming Advisory
+</footer>
+
+<script src="static/script.js"></script>
+<script src="storage.js"></script>
+<script>
+  // Check authentication
+  const loggedInUser = getLoggedInUser();
+  if (!loggedInUser) {
+    window.location.href = "login.html";
+  }
+</script>
+
+</body>
+</html>
+
+

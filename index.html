@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KrishiMitra • Dashboard</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* Dashboard specific styles */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .dashboard-card {
+      background: linear-gradient(180deg, #ffffff, #f9fffb);
+      border-radius: 18px;
+      padding: 2rem;
+      box-shadow: 0 20px 45px rgba(0,0,0,.12);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .dashboard-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 50px rgba(0,0,0,.15);
+      border-color: #16a34a;
+    }
+
+    .dashboard-card-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #16a34a, #06b6d4);
+      color: white;
+    }
+
+    .dashboard-card h3 {
+      color: #022c22;
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .dashboard-card p {
+      color: #475569;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .dashboard-card-btn {
+      display: inline-block;
+      padding: 0.7rem 1.5rem;
+      background: linear-gradient(135deg, #16a34a, #06b6d4);
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.2s;
+    }
+
+    .dashboard-card-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .welcome-section {
+      background: linear-gradient(135deg, #dcfce7, #ecfeff);
+      padding: 2rem;
+      border-radius: 18px;
+      margin-bottom: 2rem;
+      border-left: 5px solid #16a34a;
+    }
+
+    .welcome-section h2 {
+      color: #022c22;
+      margin-bottom: 0.5rem;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .user-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #16a34a, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,.08);
+      text-align: center;
+    }
+
+    .stat-card .number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #16a34a;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-card .label {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<nav class="topbar">
+  <div class="container wrap">
+    <a class="brand" href="index.html">
+      <span class="logo"><img src="logo.png"></span>
+      <span style="color:#021e14;">KrishiMitra</span>
+    </a>
+
+    <div class="menu" id="menuLinks">
+      <a href="index.html" class="active">Dashboard</a>
+      <a href="crop.html">Crop Prediction</a>
+      <a href="schemes.html">Schemes</a>
+      <a href="market.html">Market Prices</a>
+      <a href="#" id="logoutBtn" style="color: #dc2626;"><i class="fa fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ALERT BAR -->
+<div class="alert-ticker">
+  <div class="container">
+    <div class="ticker-track">
+      <span class="ticker-item"><span class="tag"><span class="dot" style="background:#22c55e"></span>AI</span><span>Smart crop, fertilizer & pesticide guidance</span></span>
+      <span class="ticker-item"><span class="tag"><span class="dot" style="background:#34d399"></span>Weather</span><span>Temperature & rainfall insights</span></span>
+      <span class="ticker-item"><span class="tag"><span class="dot" style="background:#a3e635"></span>Market</span><span>Live seed price updates</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="container section">
+
+  <!-- WELCOME SECTION -->
+  <section class="welcome-section">
+    <h2>Welcome back, <span id="userName">Farmer</span>! 👋</h2>
+    <p>Your AI-powered farming companion is ready to help you make smart decisions.</p>
+    <div class="user-info">
+      <div class="user-avatar" id="userAvatar">F</div>
+      <div>
+        <strong id="userFullName">Farmer</strong>
+        <p class="small" style="margin: 0; color: #64748b;" id="userLocation">Location</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK STATS -->
+  <div class="quick-stats">
+    <div class="stat-card">
+      <div class="number">22+</div>
+      <div class="label">Crop Varieties</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">15+</div>
+      <div class="label">Govt Schemes</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">30+</div>
+      <div class="label">Seed Prices</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">99%</div>
+      <div class="label">AI Accuracy</div>
+    </div>
+  </div>
+
+  <!-- MAIN FEATURES -->
+  <section class="section">
+    <h2 class="h2">Main Features</h2>
+
+    <div class="dashboard-grid">
+      <!-- Crop Prediction Card -->
+      <div class="dashboard-card" onclick="window.location.href='crop.html'">
+        <div class="dashboard-card-icon">
+          <i class="fa fa-seedling"></i>
+        </div>
+        <h3>AI Crop Prediction</h3>
+        <p>Get intelligent crop recommendations based on your soil nutrients, pH, temperature, humidity, and rainfall. Includes fertilizer and pesticide suggestions.</p>
+        <a href="crop.html" class="dashboard-card-btn">Predict Crop →</a>
+      </div>
+
+      <!-- Government Schemes Card -->
+      <div class="dashboard-card" onclick="window.location.href='schemes.html'">
+        <div class="dashboard-card-icon" style="background: linear-gradient(135deg, #0ea5e9, #06b6d4);">
+          <i class="fa fa-university"></i>
+        </div>
+        <h3>Government Schemes</h3>
+        <p>Check your eligibility for various government schemes based on land size, income, and category. Get direct application links.</p>
+        <a href="schemes.html" class="dashboard-card-btn">Check Schemes →</a>
+      </div>
+
+      <!-- Seed Market Prices Card -->
+      <div class="dashboard-card" onclick="window.location.href='market.html'">
+        <div class="dashboard-card-icon" style="background: linear-gradient(135deg, #a3e635, #16a34a);">
+          <i class="fa fa-chart-line"></i>
+        </div>
+        <h3>Seed Market Prices</h3>
+        <p>View current seed prices for 30+ crops across different categories. Search, filter, and track price trends to plan your sowing.</p>
+        <a href="market.html" class="dashboard-card-btn">View Prices →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section">
+    <h2 class="h2">How It Works</h2>
+
+    <div class="grid cards" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card">
+        <i class="fa fa-seedling fa-2x icon round green"></i>
+        <h3>Enter Farm Data</h3>
+        <p class="small">
+          Provide soil nutrients (N, P, K, pH) and climate conditions (temperature, humidity, rainfall).
+        </p>
+      </div>
+
+      <div class="card">
+        <i class="fa fa-brain fa-2x icon round cyan"></i>
+        <h3>AI Analysis</h3>
+        <p class="small">
+          Our machine learning model analyzes your data and predicts the best crop for your conditions.
+        </p>
+      </div>
+
+      <div class="card">
+        <i class="fa fa-check-circle fa-2x icon round lime"></i>
+        <h3>Get Recommendations</h3>
+        <p class="small">
+          Receive crop prediction along with fertilizer and pesticide recommendations for optimal yield.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container section">
+    <div class="grid cols footer cols">
+      <div>
+        <strong>KrishiMitra</strong>
+        <p class="small">
+          Empowering farmers with AI-driven crop intelligence.
+        </p>
+      </div>
+      <div>
+        <p class="small">© 2025 KrishiMitra. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="storage.js"></script>
+<script>
+  // Check authentication
+  const loggedInUser = getLoggedInUser();
+  
+  if (!loggedInUser) {
+    // Redirect to login if not authenticated
+    window.location.href = "login.html";
+  } else {
+    // Display user info
+    const userName = loggedInUser.farmerName || loggedInUser.username || "Farmer";
+    const userLocation = loggedInUser.village || loggedInUser.district || loggedInUser.state || "Location";
+    const userInitial = userName.charAt(0).toUpperCase();
+    
+    document.getElementById("userName").textContent = userName;
+    document.getElementById("userFullName").textContent = userName;
+    document.getElementById("userLocation").textContent = userLocation;
+    document.getElementById("userAvatar").textContent = userInitial;
+    
+    if (loggedInUser.profilePic) {
+      document.getElementById("userAvatar").style.backgroundImage = `url(${loggedInUser.profilePic})`;
+      document.getElementById("userAvatar").style.backgroundSize = "cover";
+      document.getElementById("userAvatar").textContent = "";
+    }
+  }
+
+  // Logout functionality
+  document.getElementById("logoutBtn").addEventListener("click", function(e) {
+    e.preventDefault();
+    if (confirm("Are you sure you want to logout?")) {
+      logout();
+    }
+  });
+</script>
+
+</body>
+</html>

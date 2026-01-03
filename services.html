@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgriLink • Hire Services</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .voice-btn {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-left: 6px;
+      font-size: 0.9rem;
+    }
+    .voice-status {
+      font-size: 0.8rem;
+      color: #555;
+      display: block;
+      margin-top: 4px;
+    }
+    .voice-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 0.5rem;
+    }
+    #results {
+      margin-top: 1.5rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="container wrap">
+      <a class="brand" href="index.html">
+        <span class="logo">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M2 12h20M5 19c2-3 5-5 7-5s5 2 7 5"/>
+          </svg>
+        </span>
+        <span style="color: #021e14;">AgriLink</span>
+      </a>
+    <div class="menu" id="menuLinks">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="schemes.html" aria-current="page">Schemes</a>
+      <a href="crop.html" aria-current="page">Crop Advice</a>
+      <a href="workers.html" aria-current="page">Hire Workers</a>
+      <a href="services.html" aria-current="page">Hire Services</a>
+      <a href="profile.html" aria-current="page">Profile</a>
+      <a href="login.html" id="loginLink" aria-current="page">Login</a>
+    </div>
+      <!-- Google Translate -->
+      <div id="google_translate_element" style="margin-left:20px"></div>
+    </div>
+  </nav>
+
+  <main class="container section">
+    <div class="kicker">Hire Services</div>
+    
+    <div class="row">
+      <div class="card">
+        <div class="title">
+          <span class="icon round teal">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 16h6l2-5 2 5h6M4 16v4h16v-4"/>
+            </svg>
+          </span>
+          <strong>Book a Service (Demo)</strong>
+        </div>
+
+        <form id="serviceForm" class="grid" style="gap:.75rem">
+          <!-- Service -->
+          <div class="voice-row">
+            <select id="serviceSelect" class="select" name="service">
+              <option selected>Choose Service</option>
+              <option>Tractor</option>
+              <option>Drone Spraying</option>
+              <option>Fertilizer Spreader</option>
+            </select>
+            <button type="button" class="voice-btn" data-target="serviceSelect">🎤</button>
+          </div>
+          <span class="voice-status" id="status-service"></span>
+
+          <!-- Acres -->
+          <div class="voice-row">
+            <input class="input" id="acresInput" name="acres" type="number" step="0.1" placeholder="Acres" />
+            <button type="button" class="voice-btn" data-target="acresInput">🎤</button>
+          </div>
+          <span class="voice-status" id="status-acres"></span>
+
+          <!-- Village -->
+          <div class="voice-row">
+            <input class="input" id="villageInput" name="village" placeholder="Village / Mandal" />
+            <button type="button" class="voice-btn" data-target="villageInput">🎤</button>
+          </div>
+          <span class="voice-status" id="status-village"></span>
+
+          <!-- Date -->
+          <div class="voice-row">
+            <input class="input" id="dateInput" name="date" type="date" />
+            <button type="button" class="voice-btn" data-target="dateInput">🎤</button>
+          </div>
+          <span class="voice-status" id="status-date"></span>
+
+          <button class="btn brand" type="submit">Submit & Show Services</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Results Section -->
+    <div id="results" class="card">
+      <div class="title">
+        <span class="icon round slate">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </span>
+        <strong>Available Services</strong>
+      </div>
+      <table class="table" id="resultsTable">
+        <thead>
+          <tr>
+            <th>Provider</th><th>Service</th><th>Base Rate</th><th>Contact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>GreenField</td><td>Tractor</td><td>₹1200/hr</td><td><a class="btn small" href="tel:+911800000000">Call</a></td></tr>
+          <tr><td>SkySpray</td><td>Drone Spraying</td><td>₹450/acre</td><td><a class="btn small" href="tel:+911800000000">Call</a></td></tr>
+          <tr><td>AgriCare</td><td>Fertilizer Spreader</td><td>₹800/hr</td><td><a class="btn small" href="tel:+911800000000">Call</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container section">
+      <div class="grid cols footer cols">
+        <div>
+          <div class="brand">
+            <span class="logo">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20M2 12h20M5 19c2-3 5-5 7-5s5 2 7 5"/>
+              </svg>
+            </span>
+            <strong>AgriLink</strong>
+          </div>
+          <p class="small">A farmer-first platform connecting schemes, advice, labour, services, and customers.</p>
+        </div>
+        <div>
+          <div class="kicker">Contact</div>
+          <p class="small">help@agrilink.example<br/>1800-000-AGRI</p>
+        </div>
+        <div>
+          <div class="kicker">Legal</div>
+          <p class="small">© <span>2025</span> AgriLink. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Google Translate Script -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({pageLanguage: 'en'}, 'google_translate_element');
+    }
+  </script>
+  <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <!-- Voice Command Script -->
+  <script>
+    function startVoiceInput(targetId, statusId) {
+      if (!('webkitSpeechRecognition' in window)) {
+        document.getElementById(statusId).textContent = "Voice not supported.";
+        return;
+      }
+
+      const recognition = new webkitSpeechRecognition();
+      recognition.lang = "en-US";
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      recognition.onstart = () => {
+        document.getElementById(statusId).textContent = "Listening...";
+      };
+      recognition.onend = () => {
+        setTimeout(() => document.getElementById(statusId).textContent = "", 1000);
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById(statusId).textContent = "You said: " + transcript;
+
+        const target = document.getElementById(targetId);
+
+        // For service select dropdown
+        if (targetId === "serviceSelect") {
+          for (let option of target.options) {
+            if (transcript.toLowerCase().includes(option.text.toLowerCase())) {
+              target.value = option.text;
+              break;
+            }
+          }
+        }
+        // For date input
+        else if (targetId === "dateInput") {
+          let parsed = new Date(transcript);
+          if (!isNaN(parsed)) {
+            target.value = parsed.toISOString().split("T")[0];
+          }
+        }
+        // For other inputs
+        else {
+          target.value = transcript;
+        }
+      };
+
+      recognition.start();
+    }
+
+    // Attach event to all mic buttons
+    document.querySelectorAll(".voice-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-target");
+        const statusId = "status-" + targetId.replace("Input","").replace("Select","");
+        startVoiceInput(targetId, statusId);
+      });
+    });
+
+    // Form submission filter
+    document.getElementById("serviceForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const selectedService = document.getElementById("serviceSelect").value;
+      const rows = document.querySelectorAll("#resultsTable tbody tr");
+      rows.forEach(row => {
+        const service = row.cells[1].textContent;
+        row.style.display = (selectedService === "Choose Service" || service === selectedService) ? "" : "none";
+      });
+      document.getElementById("results").style.display = "block";
+      window.scrollTo({ top: document.getElementById("results").offsetTop, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>

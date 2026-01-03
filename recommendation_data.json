@@ -1,0 +1,95 @@
+{
+  "rice": {
+    "fertilizer": "Urea, DAP, Potash",
+    "pesticide": "Chlorpyrifos, Buprofezin"
+  },
+  "maize": {
+    "fertilizer": "Nitrogen, Potassium",
+    "pesticide": "Carbaryl, Azoxystrobin"
+  },
+  "wheat": {
+    "fertilizer": "Urea, NPK",
+    "pesticide": "Malathion, Lambda-cyhalothrin"
+  },
+  "cotton": {
+    "fertilizer": "NPK, Superphosphate",
+    "pesticide": "Imidacloprid, Spinosad"
+  },
+  "watermelon": {
+    "fertilizer": "NPK 20-10-10, Organic compost",
+    "pesticide": "Carbaryl, Metalaxyl"
+  },
+ "kidneybeans": {
+    "fertilizer": "NPK 15-15-15, Vermicompost",
+    "pesticide": "Thiamethoxam, Triazophos"
+  },
+  "pigeonpeas": {
+    "fertilizer": "DAP 100kg/acre, Urea 50kg/acre",
+    "pesticide": "Chlorantraniliprole, Indoxacarb"
+  },
+  "mothbeans": {
+    "fertilizer": "NPK 12-32-16, Organic manure",
+    "pesticide": "Quinalphos, Carbendazim"
+  },
+  "mungbean": {
+    "fertilizer": "NPK 14-35-14, Rhizobium inoculation",
+    "pesticide": "Imidacloprid, Carbaryl"
+  },
+  "blackgram": {
+    "fertilizer": "Urea + SSP mix, Biofertilizers",
+    "pesticide": "Thiodicarb, Mancozeb"
+  },
+  "lentil": {
+    "fertilizer": "NPK 10-26-26, FYM",
+    "pesticide": "Metalaxyl, Malathion"
+  },
+  "pomegranate": {
+    "fertilizer": "NPK 19-19-19 drip fertigation",
+    "pesticide": "Imidacloprid, Copper oxychloride"
+  },
+  "banana": {
+    "fertilizer": "NPK 10-10-40, Cow dung manure",
+    "pesticide": "Carbendazim, Diafenthiuron"
+  },
+  "mango": {
+    "fertilizer": "NPK 24-24-24, Neem cake",
+    "pesticide": "Lambda-cyhalothrin, Copper sulfate"
+  },
+  "grapes": {
+    "fertilizer": "NPK 13-00-45, SOP (Sulphate of Potash)",
+    "pesticide": "Hexaconazole, Profenofos"
+  },
+  "muskmelon": {
+    "fertilizer": "NPK 20-20-20, FYM",
+    "pesticide": "Metalaxyl, Imidacloprid"
+  },
+  "apple": {
+    "fertilizer": "Calcium nitrate, Urea",
+    "pesticide": "Captan, Deltamethrin"
+  },
+  "orange": {
+    "fertilizer": "NPK 12-12-17, Micronutrient spray",
+    "pesticide": "Carbaryl, Copper oxychloride"
+  },
+  "papaya": {
+    "fertilizer": "NPK 10-10-30, Bone meal",
+    "pesticide": "Mancozeb, Imidacloprid"
+  },
+  "jute": {
+    "fertilizer": "Urea 80kg/acre, Potash",
+    "pesticide": "Chlorpyrifos, Carbendazim"
+  },
+  "coffee": {
+    "fertilizer": "NPK 15-15-15, Rock phosphate",
+    "pesticide": "Copper oxychloride, Endosulfan"
+  },
+
+  "chickpea": {
+    "fertilizer": "SSP 100kg/acre",
+    "pesticide": "Cypermethrin"
+  },
+  "coconut": {
+    "fertilizer": "NPK 10-10-10",
+    "pesticide": "Monocrotophos"
+  }
+}

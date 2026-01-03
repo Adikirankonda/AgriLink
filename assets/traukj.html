@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🌾 Multilingual Farmer Voice Assistant</title>
+</head>
+<body>
+  <h2>🌾 Farmer Voice Assistant (Multi-language, Conversational)</h2>
+
+  <label for="language">Select Language: </label>
+  <select id="language">
+    <option value="en-IN">English</option>
+    <option value="hi-IN">हिन्दी (Hindi)</option>
+    <option value="te-IN">తెలుగు (Telugu)</option>
+    <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+    <option value="ta-IN">தமிழ் (Tamil)</option>
+  </select><br><br>
+
+  <button onclick="startAssistant()">▶️ Start Conversation</button>
+
+  <h3>Conversation:</h3>
+  <div id="conversation"></div>
+
+  <script>
+    let farmerData = { land: null, income: null, soil: null, crop: null };
+    let step = 0;
+    const conversationDiv = document.getElementById("conversation");
+
+    // Translations for questions
+    const questions = {
+      "en-IN": [
+        "How many acres of land do you have?",
+        "What is your yearly income in rupees?",
+        "What type of soil do you have? Black, red or sandy?",
+        "Which crop do you want to grow? Wheat, rice or maize?"
+      ],
+      "hi-IN": [
+        "आपके पास कितने एकड़ जमीन है?",
+        "आपकी सालाना आय कितनी रुपये है?",
+        "आपकी मिट्टी किस प्रकार की है? काली, लाल या बलुई?",
+        "आप कौन सी फसल उगाना चाहते हैं? गेहूं, चावल या मक्का?"
+      ],
+      "te-IN": [
+        "మీ దగ్గర ఎంత ఎకరాల భూమి ఉంది?",
+        "మీ వార్షిక ఆదాయం రూపాయల్లో ఎంత?",
+        "మీ మట్టి రకం ఏమిటి? నల్ల, ఎరుపు లేదా ఇసుక?",
+        "మీరు ఏ పంటను పండించాలనుకుంటున్నారు? గోధుమలు, బియ్యం లేదా మొక్కజొన్న?"
+      ],
+      "kn-IN": [
+        "ನಿಮ್ಮ ಬಳಿ ಎಷ್ಟು ಎಕರೆ ಭೂಮಿ ಇದೆ?",
+        "ನಿಮ್ಮ ವಾರ್ಷಿಕ ಆದಾಯ ಎಷ್ಟು ರೂಪಾಯಿ?",
+        "ನಿಮ್ಮ ಮಣ್ಣು ಯಾವ ವಿಧದದು? ಕಪ್ಪು, ಕೆಂಪು ಅಥವಾ ಮರಳು?",
+        "ನೀವು ಯಾವ ಬೆಳೆ ಬೆಳೆಸಲು ಬಯಸುತ್ತೀರಿ? ಗೋಧಿ, ಅಕ್ಕಿ ಅಥವಾ ಜೋಳ?"
+      ],
+      "ta-IN": [
+        "உங்களிடம் எத்தனை ஏக்கர் நிலம் உள்ளது?",
+        "உங்கள் வருடாந்திர வருமானம் எவ்வளவு?",
+        "உங்களிடம் உள்ள மண் வகை என்ன? கருப்பு, சிவப்பு அல்லது மணல்?",
+        "நீங்கள் எந்த பயிரை வளர்க்க விரும்புகிறீர்கள்? கோதுமை, அரிசி அல்லது மக்காச்சோளம்?"
+      ]
+    };
+
+    // Translations for final advice (simplified)
+    const results = {
+      "en-IN": {
+        wheatSmall: "Use compost for wheat. Scheme: PM-Kisan.",
+        wheatLarge: "Use Urea + DAP. Scheme: PMFBY.",
+        riceSandy: "Rice in sandy soil: use organic manure. Scheme: PKVY.",
+        riceOther: "Rice with NPK + irrigation. Scheme: PMKSY.",
+        maize: "Apply nitrogen fertilizer. Scheme: RKVY."
+      },
+      "hi-IN": {
+        wheatSmall: "गेहूं के लिए कम्पोस्ट का उपयोग करें। योजना: पीएम किसान।",
+        wheatLarge: "गेहूं के लिए यूरिया + डीएपी का उपयोग करें। योजना: पीएम फसल बीमा।",
+        riceSandy: "बलुई मिट्टी में चावल: जैविक खाद का उपयोग करें। योजना: पीकेवीवाई।",
+        riceOther: "एनपीके + सिंचाई के साथ चावल। योजना: पीएमकेएसवाई।",
+        maize: "मक्का के लिए नाइट्रोजन उर्वरक डालें। योजना: आरकेवीवाई।"
+      },
+      "te-IN": {
+        wheatSmall: "గోధుమల కోసం కంపోస్ట్ వాడండి. పథకం: PM-Kisan.",
+        wheatLarge: "గోధుమలకు యూరియా + DAP వాడండి. పథకం: PMFBY.",
+        riceSandy: "ఇసుక మట్టిలో బియ్యం: సేంద్రియ ఎరువులు వాడండి. పథకం: PKVY.",
+        riceOther: "NPK + నీటిపారుదలతో బియ్యం. పథకం: PMKSY.",
+        maize: "మొక్కజొన్నకు నత్రజని ఎరువులు వాడండి. పథకం: RKVY."
+      },
+      "kn-IN": {
+        wheatSmall: "ಗೋಧಿಗೆ ಕಂಪೋಸ್ಟ್ ಬಳಸಿ. ಯೋಜನೆ: PM-Kisan.",
+        wheatLarge: "ಗೋಧಿಗೆ ಯೂರಿಯಾ + ಡಿಎಪಿ ಬಳಸಿ. ಯೋಜನೆ: PMFBY.",
+        riceSandy: "ಮರಳು ಮಣ್ಣಿನಲ್ಲಿ ಅಕ್ಕಿ: ಸಾವಯವ ಗೊಬ್ಬರ ಬಳಸಿ. ಯೋಜನೆ: PKVY.",
+        riceOther: "ಎನ್‌ಪಿಕೆ + ನೀರಾವರಿಯೊಂದಿಗೆ ಅಕ್ಕಿ. ಯೋಜನೆ: PMKSY.",
+        maize: "ಜೋಳಕ್ಕೆ ನೈಟ್ರಜನ್ ಗೊಬ್ಬರ ಹಾಕಿ. ಯೋಜನೆ: RKVY."
+      },
+      "ta-IN": {
+        wheatSmall: "கோதுமைக்கு உரமாக கம்போஸ்ட் பயன்படுத்தவும். திட்டம்: PM-Kisan.",
+        wheatLarge: "கோதுமைக்கு யூரியா + DAP பயன்படுத்தவும். திட்டம்: PMFBY.",
+        riceSandy: "மணல் மண்ணில் அரிசி: இயற்கை உரம் பயன்படுத்தவும். திட்டம்: PKVY.",
+        riceOther: "NPK + பாசனத்துடன் அரிசி. திட்டம்: PMKSY.",
+        maize: "மக்காச்சோளத்திற்கு நைட்ரஜன் உரம் பயன்படுத்தவும். திட்டம்: RKVY."
+      }
+    };
+
+    function speak(text, lang) {
+      let speech = new SpeechSynthesisUtterance(text);
+      speech.lang = lang;
+      window.speechSynthesis.speak(speech);
+    }
+
+    function startAssistant() {
+      step = 0;
+      farmerData = { land: null, income: null, soil: null, crop: null };
+      conversationDiv.innerHTML = "";
+      askQuestion();
+    }
+
+    function askQuestion() {
+      const lang = document.getElementById("language").value;
+      if (step < questions[lang].length) {
+        let q = questions[lang][step];
+        conversationDiv.innerHTML += `<p><b>System:</b> ${q}</p>`;
+        speak(q, lang);
+        listenAnswer(lang);
+      } else {
+        showAdvice(lang);
+      }
+    }
+
+    function listenAnswer(lang) {
+      const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = lang;
+      recognition.start();
+
+      recognition.onresult = function(event) {
+        let spokenText = event.results[0][0].transcript.toLowerCase();
+        conversationDiv.innerHTML += `<p><b>Farmer:</b> ${spokenText}</p>`;
+        processAnswer(spokenText, lang);
+      };
+
+      recognition.onerror = function(event) {
+        conversationDiv.innerHTML += `<p>❌ Error: ${event.error}</p>`;
+        speak("I did not understand, please try again.", lang);
+        askQuestion();
+      };
+    }
+
+    function processAnswer(text, lang) {
+      if (step === 0) {
+        let num = text.match(/\d+/);
+        farmerData.land = num ? parseInt(num[0]) : null;
+      } 
+      else if (step === 1) {
+        let num = text.match(/\d+/);
+        farmerData.income = num ? parseInt(num[0]) : null;
+      } 
+      else if (step === 2) {
+        if (text.includes("black") || text.includes("काली") || text.includes("నల్ల") || text.includes("ಕಪ್ಪು") || text.includes("கருப்பு")) farmerData.soil = "black";
+        else if (text.includes("red") || text.includes("लाल") || text.includes("ఎరుపు") || text.includes("ಕೆಂಪು") || text.includes("சிவப்பு")) farmerData.soil = "red";
+        else if (text.includes("sandy") || text.includes("बलुई") || text.includes("ఇసుక") || text.includes("ಮರಳು") || text.includes("மணல்")) farmerData.soil = "sandy";
+      } 
+      else if (step === 3) {
+        if (text.includes("wheat") || text.includes("गेहूं") || text.includes("గోధుమ") || text.includes("ಗೋಧಿ") || text.includes("கோதுமை")) farmerData.crop = "wheat";
+        else if (text.includes("rice") || text.includes("चावल") || text.includes("బియ్యం") || text.includes("ಅಕ್ಕಿ") || text.includes("அரிசி")) farmerData.crop = "rice";
+        else if (text.includes("maize") || text.includes("मक्का") || text.includes("మొక్కజొన్న") || text.includes("ಜೋಳ") || text.includes("மக்காச்சோளம்")) farmerData.crop = "maize";
+      }
+
+      step++;
+      askQuestion();
+    }
+
+    function showAdvice(lang) {
+      let resultText = "";
+      if (farmerData.crop === "wheat") {
+        resultText = (farmerData.land < 5) ? results[lang].wheatSmall : results[lang].wheatLarge;
+      } 
+      else if (farmerData.crop === "rice") {
+        resultText = (farmerData.soil === "sandy") ? results[lang].riceSandy : results[lang].riceOther;
+      } 
+      else if (farmerData.crop === "maize") {
+        resultText = results[lang].maize;
+      } 
+      else {
+        resultText = "⚠️ No specific advice available.";
+      }
+
+      conversationDiv.innerHTML += `<p><b>System:</b> ${resultText}</p>`;
+      speak(resultText, lang);
+    }
+  </script>
+</body>
+</html>

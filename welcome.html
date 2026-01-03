@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KrishiMitra • Welcome</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root{
+      --green:#16a34a;
+      --green-soft:#dcfce7;
+      --cyan:#06b6d4;
+      --dark:#022c22;
+      --bg:#f8fafc;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+
+    body{
+      font-family:system-ui,-apple-system,Segoe UI,Roboto;
+      background:
+        radial-gradient(circle at top right,#ecfeff,transparent 60%),
+        radial-gradient(circle at bottom left,#ecfdf5,transparent 60%),
+        var(--bg);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .welcome-container{
+      text-align:center;
+      max-width:600px;
+      padding:2rem;
+    }
+
+    .logo-large{
+      width:120px;
+      height:120px;
+      margin:0 auto 2rem;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--green),var(--cyan));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-size:4rem;
+      box-shadow:0 20px 45px rgba(0,0,0,.15);
+    }
+
+    h1{
+      color:var(--dark);
+      font-size:2.5rem;
+      margin-bottom:1rem;
+    }
+
+    p{
+      color:#475569;
+      font-size:1.1rem;
+      margin-bottom:2rem;
+      line-height:1.6;
+    }
+
+    .btn-group{
+      display:flex;
+      gap:1rem;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:1rem 2.5rem;
+      border-radius:12px;
+      font-size:1rem;
+      font-weight:700;
+      text-decoration:none;
+      transition:transform 0.2s,box-shadow 0.2s;
+      display:inline-block;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--green),var(--cyan));
+      color:#fff;
+      box-shadow:0 12px 30px rgba(34,197,94,.4);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-2px);
+      box-shadow:0 15px 35px rgba(34,197,94,.5);
+    }
+
+    .btn-secondary{
+      background:#fff;
+      color:var(--green);
+      border:2px solid var(--green);
+    }
+
+    .btn-secondary:hover{
+      background:var(--green-soft);
+      transform:translateY(-2px);
+    }
+
+    .features{
+      margin-top:3rem;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+      gap:1.5rem;
+    }
+
+    .feature-item{
+      padding:1.5rem;
+      background:#fff;
+      border-radius:12px;
+      box-shadow:0 4px 12px rgba(0,0,0,.08);
+    }
+
+    .feature-item i{
+      font-size:2rem;
+      color:var(--green);
+      margin-bottom:0.5rem;
+    }
+
+    .feature-item h3{
+      color:var(--dark);
+      font-size:1rem;
+      margin-bottom:0.5rem;
+    }
+
+    .feature-item p{
+      color:#64748b;
+      font-size:0.85rem;
+      margin:0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="welcome-container">
+  <div class="logo-large">
+    <i class="fa fa-seedling"></i>
+  </div>
+
+  <h1>Welcome to KrishiMitra</h1>
+  <p>Your AI-powered farming companion for smart crop decisions, government schemes, and seed market prices.</p>
+
+  <div class="btn-group">
+    <a href="signup.html" class="btn btn-primary">
+      <i class="fa fa-user-plus"></i> Get Started
+    </a>
+    <a href="login.html" class="btn btn-secondary">
+      <i class="fa fa-sign-in-alt"></i> Login
+    </a>
+  </div>
+
+  <div class="features">
+    <div class="feature-item">
+      <i class="fa fa-seedling"></i>
+      <h3>AI Crop Prediction</h3>
+      <p>Smart recommendations</p>
+    </div>
+    <div class="feature-item">
+      <i class="fa fa-university"></i>
+      <h3>Govt Schemes</h3>
+      <p>Check eligibility</p>
+    </div>
+    <div class="feature-item">
+      <i class="fa fa-chart-line"></i>
+      <h3>Market Prices</h3>
+      <p>Seed cost tracking</p>
+    </div>
+  </div>
+</div>
+
+<script src="storage.js"></script>
+<script>
+  // Check if user is already logged in
+  const loggedInUser = getLoggedInUser();
+  if (loggedInUser) {
+    window.location.href = "index.html";
+  }
+</script>
+
+</body>
+</html>
+

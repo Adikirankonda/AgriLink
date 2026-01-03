@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Profile | AgriLink</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ===== Global Styles ===== */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ===== Navbar ===== */
+.topbar {
+  background: #2563eb;
+  color: #fff;
+  padding: 12px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  background: #10b981;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.brand-text {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  margin-left: 6px;
+}
+
+.menu {
+  display: flex;
+  gap: 25px;
+}
+
+.menu a {
+  font-size: 16px;
+  font-weight: 600;
+  color: #e0f2fe;
+  transition: color 0.2s, border-bottom 0.2s;
+}
+
+.menu a:hover,
+.menu a[aria-current="page"] {
+  color: #fff;
+  border-bottom: 2px solid #fff;
+}
+
+/* ===== Page Title ===== */
+.page-title {
+  font-size: clamp(1.8rem, 2.2vw, 2.5rem);
+  font-weight: 700;
+  color: #2563eb;
+  margin: 25px auto 15px auto;
+  text-align: left;
+  max-width: 1120px;
+  padding: 0 20px;
+}
+
+/* ===== Profile Container ===== */
+.profile-container {
+  max-width: 1120px;
+  margin: 0 auto 40px auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 30px;
+}
+
+/* ===== Profile Header ===== */
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.profile-header img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #2563eb;
+}
+
+.profile-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+  color: #2563eb;
+}
+
+.profile-header span {
+  font-size: 14px;
+  color: #64748b;
+  display: block;
+  margin-top: 4px;
+}
+
+/* ===== Profile Details ===== */
+.profile-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.detail-box { 
+  flex: 1 1 45%; 
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+  padding: 12px 10px; 
+  border-radius: 8px; 
+  background: #f1f5f9; 
+  font-size: 16px; 
+  position: relative;
+}
+
+.detail-box i { color: #2563eb; min-width: 20px; text-align: center; }
+
+.detail-box .label-text, 
+.detail-box input { flex: 1; }
+
+.detail-box input { 
+  width: 100%; 
+  padding: 6px 8px; 
+  font-size: 16px; 
+  border: 1px solid #ccc; 
+  border-radius: 6px; 
+  display: none;
+}
+
+/* Buttons on the right side */
+.edit-btn, .voice-btn, .lang-select { 
+  position: absolute; 
+  top: 50%; 
+  transform: translateY(-50%); 
+  background: none; 
+  border: none; 
+  color: #2563eb; 
+  cursor: pointer; 
+  font-size: 16px;
+}
+.edit-btn { right: 10px; }
+.voice-btn { right: 45px; display: none; }
+.lang-select { right: 85px; font-size: 12px; padding: 2px 4px; display: none; }
+
+.edit-btn:hover, .voice-btn:hover { color: #1e4db7; }
+
+/* ===== Buttons ===== */
+.profile-buttons {
+  text-align: center;
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.profile-buttons button {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+}
+
+.save-btn { background: #2563eb; }
+.save-btn:hover { background: #1e40af; }
+.logout-btn { background: #f87171; }
+.logout-btn:hover { background: #ef4444; }
+.back-btn { background: #64748b; }
+.back-btn:hover { background: #475569; }
+
+/* Responsive */
+@media(max-width:900px){
+  .menu { flex-direction: column; align-items: flex-start; gap: 15px; margin-top: 10px; }
+}
+@media(max-width:600px){ 
+  .detail-box{flex:1 1 100%;} 
+  .edit-btn{right:10px;} 
+  .voice-btn{right:40px;} 
+  .lang-select{right:70px; top:-25px; position:relative; transform:none;} 
+  .profile-buttons{flex-direction:column; gap:10px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Google Translate Widget -->
+<div id="translate-container">
+  <div id="google_translate_element"></div>
+</div>
+
+<!-- Navigation -->
+<nav class="topbar">
+  <div class="nav-left">
+    <div class="logo"><i class="fa fa-leaf"></i></div>
+    <div class="brand-text" style="color: #021e14;">AgriLink</div>
+  </div>
+     <div class="menu" id="menuLinks">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="schemes.html" aria-current="page">Schemes</a>
+      <a href="crop.html" aria-current="page">Crop Advice</a>
+      <a href="workers.html" aria-current="page">Hire Workers</a>
+      <a href="services.html" aria-current="page">Hire Services</a>
+      <a href="profile.html" aria-current="page">Profile</a>
+      <a href="login.html" id="loginLink" aria-current="page">Login</a>
+    </div>
+</nav>
+
+<h1 class="page-title">My Profile</h1>
+
+<div class="profile-container" id="profileContainer">
+  <div class="profile-header">
+    <img id="profilePic" src="" alt="Profile Picture">
+    <div>
+      <h2 id="profileName"></h2>
+      <span id="profileType"></span>
+    </div>
+  </div>
+  <div class="profile-details" id="profileDetails"></div>
+
+  <div class="profile-buttons">
+    <button class="save-btn" id="saveBtn" style="display:none;">Save Changes</button>
+    <button class="logout-btn" id="logoutBtn">Logout</button>
+    <button class="back-btn" onclick="window.location.href='index.html'">← Back to Home</button>
+  </div>
+</div>
+
+<script>
+// Logged-in user
+const user = JSON.parse(localStorage.getItem("loggedInUser"));
+if(!user) window.location.href="login.html";
+
+const profilePic = document.getElementById("profilePic");
+const profileName = document.getElementById("profileName");
+const profileType = document.getElementById("profileType");
+const profileDetails = document.getElementById("profileDetails");
+const saveBtn = document.getElementById("saveBtn");
+
+profilePic.src = user.profilePic || "https://via.placeholder.com/100";
+profileName.textContent = user.username;
+profileType.textContent = user.type==="farmer"?"Farmer":"Service Provider";
+
+const languages = {
+  "English (India)":"en-IN",
+  "Hindi":"hi-IN",
+  "Telugu":"te-IN",
+  "Tamil":"ta-IN",
+  "Kannada":"kn-IN",
+  "Malayalam":"ml-IN",
+  "Marathi":"mr-IN",
+  "Bengali":"bn-IN",
+  "Gujarati":"gu-IN",
+  "Punjabi":"pa-IN",
+  "Oriya":"or-IN",
+  "Urdu":"ur-IN"
+};
+
+function createDetail(icon,label,value,key){
+  const div=document.createElement("div");
+  div.className="detail-box";
+  div.innerHTML=`
+    <i class="fa ${icon}"></i>
+    <span class="label-text">${label}: ${value}</span>
+    <input type="text" value="${value}" data-key="${key}">
+    <select class="lang-select">${Object.keys(languages).map(lang=>`<option value="${languages[lang]}">${lang}</option>`).join('')}</select>
+    <button class="voice-btn"><i class="fa fa-microphone"></i></button>
+    <button class="edit-btn"><i class="fa fa-pen"></i></button>
+  `;
+  const editBtn=div.querySelector(".edit-btn");
+  const voiceBtn=div.querySelector(".voice-btn");
+  const span=div.querySelector(".label-text");
+  const input=div.querySelector("input");
+  const langSelect=div.querySelector(".lang-select");
+
+  editBtn.addEventListener("click", ()=>{
+    input.style.display="inline-block";
+    span.style.display="none";
+    editBtn.style.display="none";
+    voiceBtn.style.display="inline-block";
+    langSelect.style.display="inline-block";
+    saveBtn.style.display="inline-block";
+  });
+
+  voiceBtn.addEventListener("click", ()=>{
+    if (!('webkitSpeechRecognition' in window)) { 
+      alert("Voice recognition not supported."); 
+      return; 
+    }
+    const recognition = new webkitSpeechRecognition();
+    recognition.lang = langSelect.value;
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    recognition.start();
+    recognition.onresult = (event) => { input.value = event.results[0][0].transcript; };
+    recognition.onerror = (event) => alert("Voice input error: " + event.error);
+  });
+
+  return div;
+}
+
+// Populate details
+if(user.type==="farmer"){
+  profileDetails.appendChild(createDetail("fa-user","Father's Name",user.fatherName,"fatherName"));
+  profileDetails.appendChild(createDetail("fa-venus-mars","Gender",user.gender||"Not specified","gender"));
+  profileDetails.appendChild(createDetail("fa-phone","Contact",user.contact,"contact"));
+  profileDetails.appendChild(createDetail("fa-envelope","Email",user.email,"email"));
+  profileDetails.appendChild(createDetail("fa-map-marker-alt","Village",user.village,"village"));
+  profileDetails.appendChild(createDetail("fa-map-marker-alt","District",user.district,"district"));
+  profileDetails.appendChild(createDetail("fa-map-marker-alt","State",user.state,"state"));
+  profileDetails.appendChild(createDetail("fa-seedling","Land (acres)",user.landSize,"landSize"));
+}else{
+  profileDetails.appendChild(createDetail("fa-briefcase","Service Type",user.serviceType,"serviceType"));
+  profileDetails.appendChild(createDetail("fa-tags","Price",user.servicePrice,"servicePrice"));
+  profileDetails.appendChild(createDetail("fa-map-marker-alt","Location",user.serviceLocation,"serviceLocation"));
+}
+
+// Save
+saveBtn.addEventListener("click", ()=>{
+  let valid=true;
+  document.querySelectorAll(".detail-box input").forEach(input=>{
+    if(input.value.trim()===""){ valid=false; input.style.border="2px solid red"; } 
+    else{ input.style.border="1px solid #ccc"; }
+  });
+  if(!valid){ alert("Please fill all fields!"); return; }
+  document.querySelectorAll(".detail-box input").forEach(input=>{
+    const key=input.dataset.key;
+    user[key]=input.value;
+  });
+  localStorage.setItem("loggedInUser",JSON.stringify(user));
+  alert("Profile updated successfully!");
+  window.location.reload();
+});
+
+// Logout
+document.getElementById("logoutBtn").addEventListener("click", ()=>{
+  localStorage.removeItem("loggedInUser");
+  window.location.href="login.html";
+});
+</script>
+
+<script type="text/javascript">
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement(
+      { pageLanguage: 'en', includedLanguages: 'en,hi,te,ta,kn', layout: google.translate.TranslateElement.InlineLayout.SIMPLE },
+      'google_translate_element'
+    );
+  }
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

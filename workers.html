@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgriLink • Hire Workers</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    #google_translate_element { margin-left: 1rem; }
+    .mic-btn { cursor: pointer; background:#34d399; border:none; color:white; padding:6px 12px; border-radius:6px; margin-left:6px; }
+    .row { display:flex; align-items:center; gap:6px; margin-bottom:8px; }
+    .results { margin-top:1rem; padding:1rem; border:1px solid #ddd; border-radius:8px; background:#f9f9f9; }
+    .results table { width:100%; border-collapse:collapse; }
+    .results th, .results td { border:1px solid #ccc; padding:6px; text-align:left; }
+    .results th { background:#f0f0f0; }
+  </style>
+</head>
+<body>
+  <!-- Google Translate Widget + Voice -->
+<div id="translate-container">
+  <div id="google_translate_element"></div>
+  
+</div>
+
+<script type="text/javascript">
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement(
+      {
+        pageLanguage: 'en',
+        includedLanguages: 'en,hi,te,ta,kn',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      },
+      'google_translate_element'
+    );
+  }
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  <nav class="topbar">
+    <div class="container wrap">
+      <a class="brand" href="index.html">
+        <span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M5 19c2-3 5-5 7-5s5 2 7 5"/></svg></span>
+        <span style="color: #021e14;">AgriLink</span>
+      </a>
+        <div class="menu" id="menuLinks">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="schemes.html" aria-current="page">Schemes</a>
+      <a href="crop.html" aria-current="page">Crop Advice</a>
+      <a href="workers.html" aria-current="page">Hire Workers</a>
+      <a href="services.html" aria-current="page">Hire Services</a>
+      <a href="profile.html" aria-current="page">Profile</a>
+      <a href="login.html" id="loginLink" aria-current="page">Login</a>
+    </div>
+  </nav>
+
+  <main class="container section">
+    <div class="kicker">Hire Workers</div>
+    
+    <div class="row">
+      <div class="card">
+        <div class="title"><strong>Find a Worker</strong></div>
+        <form id="workerForm" class="grid" style="gap:.75rem">
+          
+          <!-- Type of Work -->
+          <div class="row">
+            <select class="select" id="type">
+              <option selected>Type of Work</option>
+              <option>Harvesting</option>
+              <option>Transplanting</option>
+              <option>Weeding</option>
+              <option>Ploughing</option>
+              <option>Other</option>
+            </select>
+            <button type="button" class="mic-btn" onclick="startVoice('type')">🎤</button>
+          </div>
+
+          <!-- Date -->
+          <div class="row">
+            <input class="input" id="date" type="date" />
+            <button type="button" class="mic-btn" onclick="startVoice('date')">🎤</button>
+          </div>
+
+          <!-- Hours -->
+          <div class="row">
+            <input class="input" id="hours" type="number" placeholder="Hours needed" />
+            <button type="button" class="mic-btn" onclick="startVoice('hours')">🎤</button>
+          </div>
+
+          <!-- State -->
+          <div class="row">
+            <select class="select" id="state">
+              <option selected>Select State</option>
+              <option>Andhra Pradesh</option>
+              <option>Telangana</option>
+              <option>Karnataka</option>
+              <option>Tamil Nadu</option>
+              <option>Maharashtra</option>
+              <option>Punjab</option>
+              <option>Uttar Pradesh</option>
+              <option>Bihar</option>
+              <option>West Bengal</option>
+            </select>
+            <button type="button" class="mic-btn" onclick="startVoice('state')">🎤</button>
+          </div>
+
+          <!-- District -->
+          <div class="row">
+            <select class="select" id="district">
+              <option selected>Select District</option>
+              <option>Guntur</option>
+              <option>Krishna</option>
+              <option>Warangal</option>
+              <option>Patna</option>
+              <option>Lucknow</option>
+              <option>Chennai</option>
+            </select>
+            <button type="button" class="mic-btn" onclick="startVoice('district')">🎤</button>
+          </div>
+
+          <!-- Village -->
+          <div class="row">
+            <select class="select" id="village">
+              <option selected>Select Village</option>
+              <option>Village 1</option>
+              <option>Village 2</option>
+              <option>Village 3</option>
+              <option>Village 4</option>
+            </select>
+            <button type="button" class="mic-btn" onclick="startVoice('village')">🎤</button>
+          </div>
+
+          <button class="btn brand" type="submit">Search Workers</button>
+        </form>
+
+        <div id="results" class="results" style="display:none;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container section">
+      <div class="grid cols footer cols">
+        <div>
+          <div class="brand"><strong>AgriLink</strong></div>
+          <p class="small">A farmer-first platform connecting schemes, advice, labour, services, and customers.</p>
+        </div>
+        <div>
+          <div class="kicker">Contact</div>
+          <p class="small">help@agrilink.example<br/>1800-000-AGRI</p>
+        </div>
+        <div>
+          <div class="kicker">Legal</div>
+          <p class="small">© <span>2025</span> AgriLink. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Voice Recognition for each field
+    function startVoice(fieldId) {
+      if (!('webkitSpeechRecognition' in window)) {
+        alert("Voice recognition not supported in this browser.");
+        return;
+      }
+      const recognition = new webkitSpeechRecognition();
+      recognition.lang = 'en-IN';
+      recognition.start();
+      recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript.toLowerCase();
+        const field = document.getElementById(fieldId);
+
+        if (field.tagName === "SELECT") {
+          let found = false;
+          for (let opt of field.options) {
+            if (transcript.includes(opt.text.toLowerCase())) {
+              field.value = opt.text;
+              found = true;
+              break;
+            }
+          }
+          if (!found) alert("Could not match voice input to any option in " + fieldId);
+        } else {
+          field.value = transcript;
+        }
+      };
+    }
+
+    // Worker Search (demo data)
+    document.getElementById("workerForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const type = document.getElementById("type").value;
+      const date = document.getElementById("date").value;
+      const hours = document.getElementById("hours").value;
+      const state = document.getElementById("state").value;
+      const district = document.getElementById("district").value;
+      const village = document.getElementById("village").value;
+
+      const sampleWorkers = [
+        { name:"Ravi", skill:"Harvesting", rate:"₹700/day", phone:"+911800000000" },
+        { name:"Kiran", skill:"Transplanting", rate:"₹650/day", phone:"+911800000000" },
+        { name:"Meena", skill:"Weeding", rate:"₹550/day", phone:"+911800000000" },
+        { name:"Arjun", skill:"Ploughing", rate:"₹800/day", phone:"+911800000000" }
+      ];
+
+      const available = sampleWorkers.filter(w => type==="Type of Work" || w.skill.toLowerCase().includes(type.toLowerCase()));
+
+      const resultsDiv = document.getElementById("results");
+      resultsDiv.style.display = "block";
+
+      if (available.length>0) {
+        resultsDiv.innerHTML = "<h3>Available Workers in "+ village +", "+ district +", "+ state + ":</h3>" +
+          "<table><thead><tr><th>Name</th><th>Skill</th><th>Rate</th><th>Contact</th></tr></thead><tbody>" +
+          available.map(w => `
+            <tr>
+              <td>${w.name}</td>
+              <td>${w.skill}</td>
+              <td>${w.rate}</td>
+              <td><a class="btn small" href="tel:${w.phone}">📞 Call</a></td>
+            </tr>
+          `).join("") +
+          "</tbody></table>";
+      } else {
+        resultsDiv.innerHTML = "<p>No workers available for this work type.</p>";
+      }
+    });
+  </script>
+
+  <!-- Google Translate Scripts -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,hi,te,ta,kn,ml,mr,bn,gu,pa,or,ur,ne,si,ar,fr,de,es,pt,ru,zh-CN,ja',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

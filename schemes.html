@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgriLink • Government Schemes</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* BODY */
+body {
+  font-family: "Segoe UI", sans-serif;
+  margin: 0;
+  background: #9eb7d1;
+  color: #222;
+}
+
+/* GOOGLE TRANSLATE */
+#translate-container {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.5rem 1rem;
+  background: #35955f;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* TOPBAR */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #cdbf85, #0284c7);
+  padding: 0.7rem 1.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border-bottom: 2px solid #0369a1;
+  background-color: #bf2929;
+}
+
+/* BRAND + LOGO */
+.topbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #eb2b2b;
+  text-decoration: none;
+  background-color: rgb(177, 234, 182);
+}
+.topbar .brand svg { width: 36px; height: 36px; stroke: #fff; }
+
+/* MENU LINKS */
+.topbar .menu a {
+  margin-left: 1.5rem;
+  color: #bf2929;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  position: relative;
+  padding: 0.25rem 0;
+}
+.topbar .menu a:hover {
+  color: #bf5d24;
+}
+.topbar .menu a::after {
+  content: '';
+  display: block;
+  height: 2px;
+  width: 0;
+  background: #56507d;
+  transition: width 0.3s;
+  margin-top: 2px;
+}
+.topbar .menu a:hover::after {
+  width: 100%;
+}
+
+/* CONTAINER */
+.container { max-width: 950px; margin: auto; padding: 1rem; }
+.section { margin-top: 2rem; }
+
+/* KICKER / PAGE TITLE */
+.kicker {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #0f172a;
+  border-left: 5px solid #0ea5e9;
+  padding-left: 0.75rem;
+  background: #e0f2fe;
+  border-radius: 6px;
+}
+
+/* CARD */
+.card {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  margin-bottom: 2rem;
+  border-top: 4px solid #0ea5e9;
+}
+
+/* CARD TITLE */
+.card .title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #e0f2fe;
+  padding-bottom: 0.25rem;
+}
+
+/* RESULTS */
+.results { 
+  margin-top: 1.5rem; 
+  padding: 1rem; 
+  border-radius: 8px; 
+  background: #f8fafc; 
+  border: 1px solid #d1d5db;
+}
+.results h3 { 
+  margin-bottom: 1rem; 
+  color: #0369a1; 
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.results li { 
+  margin: 0.8rem 0; 
+  padding: 0.85rem; 
+  border: 1px solid #e2e8f0; 
+  border-radius: 6px; 
+  background: #fff; 
+}
+.results li strong { font-size: 1.1rem; color: #0ea5e9; }
+.results p { margin: 0.3rem 0; font-size: 0.95rem; color: #334155; }
+.results a { color: #0ea5e9; font-weight: 600; text-decoration: none; }
+.results a:hover { text-decoration: underline; }
+
+/* FORM INPUTS */
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.input, .select {
+  flex: 1;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: border 0.3s;
+}
+.input:focus, .select:focus {
+  border-color: #0ea5e9;
+  outline: none;
+  box-shadow: 0 0 6px rgba(14,165,233,0.3);
+}
+
+/* MICROPHONE BUTTON */
+.mic-btn {
+  cursor: pointer;
+  font-size: 1.05rem;
+  padding: 0.2rem 0.5rem;
+  color: #111;
+  border-radius: 4px;
+  transition: background 0.3s, color 0.3s;
+}
+.mic-btn:hover { color: #fff; background: #0ea5e9; }
+
+/* BUTTON */
+.btn.brand {
+  background: #0ea5e9;
+  color: #fff;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s, transform 0.2s;
+}
+.btn.brand:hover { 
+  background: #0284c7; 
+  transform: translateY(-2px);
+}
+
+/* FOOTER */
+footer {
+  background: #0f172a;
+  color: #fff;
+  padding: 2rem 1rem;
+  margin-top: 2rem;
+}
+footer .grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+footer .brand { font-weight: 700; font-size: 1.2rem; }
+footer .small { font-size: 0.85rem; color: #cbd5e1; }
+footer .kicker { font-weight: 600; margin-bottom: 0.3rem; color: #fff; }
+
+  </style>
+</head>
+<body>
+
+  <!-- Google Translate -->
+  <div id="translate-container">
+    <div id="google_translate_element"></div>
+  </div>
+
+  <nav class="topbar">
+    <a class="brand" href="index.html">
+      <i class="fa fa-seedling" style="color: #16a34a; font-size: 1.5rem;"></i>
+      <span style="color: #022c22; font-weight: 800;">KrishiMitra</span>
+    </a>
+    <div class="menu">
+      <a href="index.html">Home</a>
+      <a href="schemes.html" style="color: #16a34a; font-weight: 700;">Schemes</a>
+      <a href="crop.html">AI Advisory</a>
+      <a href="market.html">Market Prices</a>
+    </div>
+  </nav>
+
+  <main class="container section">
+    <div class="kicker">Government Schemes Eligibility</div>
+    <div class="card">
+      <div class="title"><strong>Check Eligibility</strong></div>
+      <form id="eligibilityForm" class="grid" style="gap:.9rem">
+        
+        <label for="name">Farmer Name:</label>
+        <div class="input-group">
+          <input class="input" id="name" name="name" placeholder="Farmer name" required />
+          <span class="mic-btn" onclick="startDictation('name')">🎤</span>
+        </div>
+
+        <label for="land">Land holding (acres):</label>
+        <div class="input-group">
+          <input class="input" id="land" name="land" type="number" step="0.01" placeholder="Land holding (acres)" required />
+          <span class="mic-btn" onclick="startDictation('land')">🎤</span>
+        </div>
+
+        <label for="income">Annual income (₹):</label>
+        <div class="input-group">
+          <input class="input" id="income" name="income" type="number" step="1" placeholder="Annual income (₹)" required />
+          <span class="mic-btn" onclick="startDictation('income')">🎤</span>
+        </div>
+
+        <label for="category">Category:</label>
+        <div class="input-group">
+          <select class="select" id="category" name="category" required>
+            <option selected disabled>Category</option>
+            <option>Small/Marginal</option>
+            <option>SC/ST</option>
+            <option>General</option>
+            <option>Women Farmer</option>
+          </select>
+          <span class="mic-btn" onclick="startDictation('category')">🎤</span>
+        </div>
+
+        <button class="btn brand" type="submit">Check Schemes</button>
+      </form>
+
+      <div id="results" class="results" style="display:none;"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="grid">
+      <div>
+        <div class="brand">AgriLink</div>
+        <p class="small">A farmer-first platform connecting schemes, advice, labour, services, and customers.</p>
+      </div>
+      <div>
+        <div class="kicker">Contact</div>
+        <p class="small">help@agrilink.example<br/>1800-000-AGRI</p>
+      </div>
+      <div>
+        <div class="kicker">Legal</div>
+        <p class="small">© 2025 AgriLink. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="storage.js"></script>
+  <script>
+    // Check authentication
+    const loggedInUser = getLoggedInUser();
+    if (!loggedInUser) {
+      window.location.href = "login.html";
+    }
+
+    // Google Translate Language Detection
+    function getCurrentLanguage() {
+      const iframe = document.querySelector(".goog-te-menu-frame");
+      if (iframe) {
+        try {
+          const lang = iframe.contentWindow.document.querySelector(".goog-te-menu2-item-selected .text").innerText;
+          return lang;
+        } catch (e) { return 'en'; }
+      }
+      const match = document.cookie.match(/googtrans=\/auto\/([^;]+)/);
+      return match ? match[1] : 'en';
+    }
+    const langMap = {
+      en: "en-US", hi: "hi-IN", te: "te-IN", ta: "ta-IN", kn: "kn-IN"
+    };
+    function getLangCode() {
+      const lang = getCurrentLanguage();
+      return langMap[lang] || "en-US";
+    }
+
+    // Voice Input
+    function startDictation(fieldId) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) { alert("Your browser does not support speech recognition."); return; }
+      const recognition = new SpeechRecognition();
+      recognition.lang = getLangCode();
+      recognition.start();
+      recognition.onresult = (event) => {
+        let text = event.results[0][0].transcript.trim();
+        if (fieldId === 'land' || fieldId === 'income') text = text.replace(/[^0-9.]/g, '');
+        if (fieldId === 'category') {
+          const options = Array.from(document.getElementById('category').options);
+          const match = options.find(o => o.text.toLowerCase().includes(text.toLowerCase()));
+          if (match) text = match.text;
+        }
+        document.getElementById(fieldId).value = text;
+      };
+      recognition.onerror = (event) => { console.error(event.error); };
+    }
+
+    // Schemes Data with eligibility functions
+    const allSchemes = [
+      {
+        name: "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+        link: "https://pmkisan.gov.in",
+        objective: "Provide direct income support to small and marginal farmers.",
+        benefits: "₹6,000 per year paid in three equal instalments of ₹2,000.",
+        eligibility: "Land-owning farmers with up to 2 ha (5 acres) of cultivable land; eKYC (Aadhaar + bank account) required.",
+        condition: (data) => data.land <= 5 // Up to 5 acres
+      },
+      {
+        name: "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+        link: "https://pmfby.gov.in",
+        objective: "Crop insurance against natural calamities, pests, and diseases.",
+        benefits: "Premium Rates: Kharif – 2%, Rabi – 1.5%, Horticultural – 5%; remainder subsidized by government.",
+        eligibility: "All farmers growing notified crops in designated areas.",
+        condition: (data) => true // Available to all
+      },
+      {
+        name: "Kisan Credit Card (KCC) Scheme",
+        link: "https://pmkisan.gov.in/KCC",
+        objective: "Provide affordable, short-term credit for crop production and agri-needs.",
+        benefits: "Loans up to ₹3 lakh at subsidized interest (around 7% with timely repayment).",
+        eligibility: "All farmers with cultivable land",
+        condition: (data) => data.land > 0
+      },
+      {
+        name: "Pradhan Mantri Krishi Sinchai Yojana (PMKSY)",
+        link: "https://pmksy.gov.in",
+        objective: "Enhance irrigation and water use efficiency (More Crop Per Drop).",
+        benefits: "Subsidies for drip and sprinkler systems, micro-irrigation.",
+        eligibility: "Farmers with irrigation needs",
+        condition: (data) => data.land > 0
+      },
+      {
+        name: "e-NAM (National Agriculture Market)",
+        link: "https://enam.gov.in",
+        objective: "Integrate agriculture markets across states.",
+        benefits: "Access to transparent, online auctions and better prices.",
+        eligibility: "All farmers",
+        condition: (data) => true
+      },
+      {
+        name: "Soil Health Card Scheme",
+        link: "https://soilhealth.dac.gov.in",
+        objective: "Promote balanced fertilizer use and soil health.",
+        benefits: "Farmers receive a soil analysis report with crop & fertilizer recommendations.",
+        eligibility: "All farmers",
+        condition: (data) => true
+      },
+      {
+        name: "Rashtriya Krishi Vikas Yojana (RKVY-RAFTAAR)",
+        link: "https://rkvy.nic.in",
+        objective: "Boost infrastructure, innovation, and agri-business.",
+        benefits: "Grants for FPOs, startups, value chain development, agri-projects.",
+        eligibility: "Farmer groups, startups, FPOs",
+        condition: (data) => data.income < 500000 // Lower income farmers prioritized
+      },
+      {
+        name: "Agriculture Infrastructure Fund (AIF)",
+        link: "https://agricultureinfra.dac.gov.in",
+        objective: "Support post-harvest infrastructure and logistics.",
+        benefits: "Loans and subsidies for storage, processing units, supply chains.",
+        eligibility: "Farmers & agri-entrepreneurs",
+        condition: (data) => data.land > 1 // Minimum 1 acre
+      },
+      {
+        name: "Pradhan Mantri Kisan Maan-Dhan Yojana (PM-KMY)",
+        link: "https://pmkmy.gov.in",
+        objective: "Pension scheme for small and marginal farmers.",
+        benefits: "Contribute during working years for pension later.",
+        eligibility: "Small landholding farmers (up to 2 ha)",
+        condition: (data) => data.land <= 5 // Up to 5 acres
+      },
+      {
+        name: "Formation & Promotion of Farmer Producer Organizations (FPOs)",
+        link: "https://agricoop.nic.in",
+        objective: "Institutionalize small farmers via collective organizations.",
+        benefits: "Financial assistance up to ₹18 lakh per FPO, equity grants, and credit guarantee facilities.",
+        eligibility: "Small farmers forming FPOs",
+        condition: (data) => data.land <= 10 // Small farmers
+      },
+      {
+        name: "Mission Organic Value Chain Development for North Eastern Region (MOVCD-NER)",
+        link: "https://apeda.gov.in",
+        objective: "Build organic farming value-chains in Northeast India.",
+        benefits: "Subsidies for infrastructure, certification, processing, marketing; up to 75% support.",
+        eligibility: "Farmers in Northeast India",
+        condition: (data) => true // Region-specific (would need location data)
+      },
+      {
+        name: "Rythu Bandhu (Telangana)",
+        link: "#",
+        objective: "Direct investment support to farmers.",
+        benefits: "₹5,000 per acre per season × 2 seasons (total ₹10,000/year).",
+        eligibility: "Landholding farmers in Telangana; tenant cultivators included",
+        condition: (data) => data.land > 0 // Region-specific
+      },
+      {
+        name: "Krishak Bandhu (West Bengal)",
+        link: "#",
+        objective: "Financial support and family coverage.",
+        benefits: "Farmers with ≥1 acre receive ₹10,000/year; <1 acre receive ₹4,000. On death, ₹2 lakh to heirs.",
+        eligibility: "West Bengal residents with RoR/patta or sharecroppers; must submit documents",
+        condition: (data) => data.land > 0 // Region-specific
+      },
+      {
+        name: "Indira Solar Giri Jal Vikasam (Telangana)",
+        link: "#",
+        objective: "Solar-powered irrigation for tribal farmers.",
+        benefits: "100% subsidy for solar pumps, drip irrigation, saplings, intercropping over 5 years.",
+        eligibility: "Tribal farmers with Forest Rights Act (RoFR) land",
+        condition: (data) => data.category === "SC/ST" && data.land > 0
+      },
+      {
+        name: "Krishi Samruddhi Yojana (Maharashtra)",
+        link: "#",
+        objective: "Sustainable agriculture infrastructure and digital agri-services.",
+        benefits: "₹5,000 crore annually for 5 years; micro-irrigation, mechanisation, soil fertility, innovation centers.",
+        eligibility: "Priority: Women, small/marginal farmers, SC/ST, PwDs, FPOs",
+        condition: (data) => data.category === "Women Farmer" || data.category === "SC/ST" || data.land <= 5
+      }
+    ];
+
+    // Form submission
+    document.getElementById("eligibilityForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      const resultsDiv = document.getElementById("results");
+      
+      // Get form data
+      const formData = {
+        name: document.getElementById("name").value.trim(),
+        land: parseFloat(document.getElementById("land").value) || 0,
+        income: parseFloat(document.getElementById("income").value) || 0,
+        category: document.getElementById("category").value
+      };
+
+      // Validate inputs
+      if (!formData.name || !formData.land || !formData.income || !formData.category) {
+        resultsDiv.style.display = "block";
+        resultsDiv.innerHTML = "<h3 style='color: #dc2626;'>⚠️ Please fill in all fields</h3>";
+        return;
+      }
+
+      // Filter eligible schemes based on conditions
+      const eligible = allSchemes.filter(s => {
+        try {
+          return s.condition(formData);
+        } catch (e) {
+          console.error("Error checking scheme:", s.name, e);
+          return false;
+        }
+      });
+
+      const langCode = getLangCode();
+
+      if (eligible.length > 0) {
+        resultsDiv.style.display = "block";
+        resultsDiv.innerHTML = `
+          <h3>✅ Eligible Schemes for ${formData.name}</h3>
+          <p style="color: #64748b; margin-bottom: 1rem;">
+            Based on: ${formData.land} acres, ₹${formData.income.toLocaleString('en-IN')}/year, ${formData.category}
+          </p>
+          <ul style="list-style: none; padding: 0;">
+            ${eligible.map(s => `
+              <li style="margin: 1.2rem 0; padding: 1.2rem; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; border-left: 4px solid #0ea5e9;">
+                <strong style="font-size: 1.1rem; color: #0ea5e9; display: block; margin-bottom: 0.5rem;">${s.name}</strong>
+                <p style="margin: 0.5rem 0;"><em style="color: #64748b;">Objective:</em> ${s.objective}</p>
+                <p style="margin: 0.5rem 0;"><b style="color: #16a34a;">Benefits:</b> ${s.benefits}</p>
+                <p style="margin: 0.5rem 0;"><em style="color: #64748b;">Eligibility:</em> ${s.eligibility}</p>
+                <a href="${s.link}" target="_blank" style="display: inline-block; margin-top: 0.8rem; padding: 0.5rem 1rem; background: #0ea5e9; color: white; text-decoration: none; border-radius: 6px; font-weight: 600;">Apply Here →</a>
+              </li>
+            `).join("")}
+          </ul>
+        `;
+
+        const utterance = new SpeechSynthesisUtterance(
+          `You are eligible for ${eligible.length} scheme${eligible.length > 1 ? 's' : ''}. ${eligible.slice(0, 3).map(s => s.name).join(', ')}.`
+        );
+        utterance.lang = langCode;
+        speechSynthesis.speak(utterance);
+      } else {
+        resultsDiv.style.display = "block";
+        resultsDiv.innerHTML = `
+          <h3 style="color: #dc2626;">⚠️ No schemes found matching your criteria</h3>
+          <p style="color: #64748b; margin-top: 0.5rem;">
+            Based on your inputs, we couldn't find matching schemes. Try adjusting your land size or category.
+          </p>
+          <p style="margin-top: 1rem;">
+            <strong>Note:</strong> Some schemes may have regional restrictions or additional requirements not captured here.
+          </p>
+        `;
+        const utterance = new SpeechSynthesisUtterance("No schemes found matching your criteria. Please check your inputs or contact support.");
+        utterance.lang = langCode;
+        speechSynthesis.speak(utterance);
+      }
+    });
+  </script>
+
+  <!-- Google Translate -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        { pageLanguage: 'en', includedLanguages: 'en,hi,te,ta,kn', layout: google.translate.TranslateElement.InlineLayout.SIMPLE },
+        'google_translate_element'
+      );
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

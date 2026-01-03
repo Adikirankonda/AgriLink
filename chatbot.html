@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriBot • Farmer Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0; font-family: 'Roboto', sans-serif;
+    background: linear-gradient(to bottom, #e0f7fa, #ffffff);
+    display: flex; justify-content: center; align-items: center; height: 100vh;
+  }
+  .chat-container {
+    width: 400px; max-width: 100%;
+    background: #fff; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .chat-box {
+    flex: 1; padding: 15px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .chat-bubble {
+    padding: 12px 15px; border-radius: 15px; max-width: 75%;
+    position: relative; display: inline-block; word-wrap: break-word;
+  }
+  .user-msg { background: #cce5ff; align-self: flex-end; border-bottom-right-radius: 0; }
+  .bot-msg { background: #d4edda; align-self: flex-start; border-bottom-left-radius: 0; }
+  .avatar { width: 30px; height: 30px; border-radius: 50%; display: inline-block; vertical-align: middle; margin-right: 5px; }
+  .input-container { display: flex; border-top: 1px solid #ddd; }
+  input { flex: 1; padding: 12px; border: none; outline: none; font-size: 14px; }
+  button { width: 50px; border: none; background: #28a745; color: #fff; cursor: pointer; font-size: 18px; transition: 0.3s; }
+  button:hover { background: #218838; }
+  select { margin: 5px; padding: 5px; border-radius: 5px; border: 1px solid #ccc; font-size: 14px; }
+  .typing { font-style: italic; font-size: 13px; color: #555; margin-left: 10px; }
+</style>
+</head>
+<body>
+
+<div class="chat-container">
+  <div class="chat-box" id="chat-box"></div>
+  <div class="input-container">
+    <input type="text" id="user-input" placeholder="Type or speak your query..." />
+    <button onclick="sendMessage()">➡️</button>
+    <button id="voice-btn" onclick="startVoice()">🎤</button>
+  </div>
+  <select id="language">
+    <option value="en-IN">English</option>
+    <option value="hi-IN">Hindi</option>
+    <option value="te-IN">Telugu</option>
+    <option value="ta-IN">Tamil</option>
+    <option value="kn-IN">Kannada</option>
+    <option value="mr-IN">Marathi</option>
+  </select>
+</div>
+
+<script>
+const chatBox = document.getElementById('chat-box');
+const languageSelect = document.getElementById('language');
+
+function appendMessage(sender, text) {
+  const bubble = document.createElement('div');
+  bubble.className = 'chat-bubble ' + (sender === 'user' ? 'user-msg' : 'bot-msg');
+  bubble.innerHTML = text;
+  chatBox.appendChild(bubble);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function sendMessage(textInput) {
+  const userInput = textInput || document.getElementById('user-input').value.trim();
+  if (!userInput) return;
+  appendMessage('user', userInput);
+  document.getElementById('user-input').value = '';
+
+  // Typing indicator
+  const typingBubble = document.createElement('div');
+  typingBubble.className = 'typing';
+  typingBubble.innerText = 'AgriBot is typing...';
+  chatBox.appendChild(typingBubble);
+  chatBox.scrollTop = chatBox.scrollHeight;
+
+  setTimeout(() => {
+    chatBox.removeChild(typingBubble);
+    const botReply = getBotResponse(userInput.toLowerCase());
+    appendMessage('bot', botReply);
+    speak(botReply);
+  }, 800); // simulate typing delay
+}
+
+function getBotResponse(input) {
+  if (input.includes('sowing') || input.includes('planting')) {
+    return 'The best time to sow depends on your crop and region. Which crop are you asking about?';
+  }
+  if (input.includes('fertilizer') || input.includes('manure')) {
+    return 'Different crops require different fertilizers. Can you tell me the crop name?';
+  }
+  if (input.includes('weather') || input.includes('rain')) {
+    return 'You can check local weather forecasts for your area. I can suggest irrigation tips if needed.';
+  }
+  if (input.includes('government') || input.includes('scheme')) {
+    return 'There are several schemes for farmers. Are you looking for subsidies, loans, or insurance?';
+  }
+  return 'I am here to help you with crop advice, weather, soil, and government schemes. Please specify your question.';
+}
+
+// Voice recognition
+function startVoice() {
+  const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  recognition.lang = languageSelect.value;
+  recognition.start();
+  recognition.onresult = function(event) {
+    const speechResult = event.results[0][0].transcript;
+    sendMessage(speechResult);
+  };
+  recognition.onerror = function(event) {
+    alert('Voice recognition error: ' + event.error);
+  };
+}
+
+// Speech synthesis
+function speak(text) {
+  const msg = new SpeechSynthesisUtterance();
+  msg.text = text;
+  msg.lang = languageSelect.value;
+  window.speechSynthesis.speak(msg);
+}
+</script>
+
+</body>
+</html>
